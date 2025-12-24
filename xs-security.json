@@ -1,0 +1,45 @@
+{
+  "xsappname": "my_project",
+  "tenant-mode": "dedicated",
+  "scopes": [
+    {
+      "name": "$XSAPPNAME.Customer",
+      "description": "Customer"
+    },
+    {
+      "name": "$XSAPPNAME.StoreManager",
+      "description": "StoreManager"
+    }
+  ],
+  "attributes": [],
+  "role-templates": [
+    {
+      "name": "Customer",
+      "description": "generated",
+      "scope-references": [
+        "$XSAPPNAME.Customer"
+      ],
+      "attribute-references": []
+    },
+    {
+      "name": "StoreManager",
+      "description": "generated",
+      "scope-references": [
+        "$XSAPPNAME.StoreManager"
+      ],
+      "attribute-references": []
+    }
+  ],
+  "authorities": [
+    "$ACCEPT_GRANTED_AUTHORITIES"
+  ],
+  "oauth2-configuration": {
+    "token-validity": 900,
+    "refresh-token-validity": 1800,
+    "redirect-uris": [
+      "https://*.cfapps.us10-001.hana.ondemand.com/login/callback"
+    ],
+    "autoapprove": "false"
+  },
+  "xsenableasyncservice": true
+}
